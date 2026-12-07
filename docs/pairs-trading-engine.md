@@ -28,9 +28,9 @@ The current GeFi page describes an intended signal-only workflow: identify coint
 
 For two non-stationary price series, a linear combination may be stationary even when each price series is not. If log prices are (p^A_t) and (p^B_t), a candidate spread is:
 
-[
+$$
 s_t = p^A_t - \alpha - \beta p^B_t
-]
+$$
 
 where \(\alpha\) is the intercept and \(\beta\) is the hedge ratio estimated from a training window. If the spread is stationary and sufficiently persistent in its relationship, deviations from its estimated equilibrium may provide a signal to trade the two legs in opposite directions.
 
@@ -73,17 +73,17 @@ Important implementation cautions:
 
 For a spread with estimated mean \(\mu_s\) and standard deviation \(\sigma_s\), a rolling standardized deviation is:
 
-[
+$$
 z_t = \frac{s_t - \mu_{s,t}}{\sigma_{s,t}}
-]
+$$
 
 The mean and volatility estimates must be causal: at time \(t\), they may use only observations available before the order decision. The implementation must specify whether the current bar is included, how missing observations are handled, and how parameters are refreshed.
 
 A common mean-reversion approximation is an Ornstein–Uhlenbeck process:
 
-[
+$$
 ds_t = \kappa(\mu-s_t)dt + \sigma dW_t
-]
+$$
 
 For \(\kappa>0\), the continuous-time half-life is \(\ln(2)/\kappa\). In a discrete autoregressive representation \(\Delta s_t = a + \phi s_{t-1} + \epsilon_t\), a stable mean-reverting process requires an appropriate negative adjustment coefficient; the half-life approximation is \(-\ln(2)/\ln(1+\phi)\) when the mapping and parameter range are valid.
 
